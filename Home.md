@@ -27,9 +27,43 @@
 <p>Por lo tanto las funciones que normalmente tratan strings tienen un nombre diferente porque es su equivalente para <i>wchar_t</i>, un ejemplo puede ser <i>strcpy</i> que pasa a ser <i>wcscpy</i>. Asimismo la forma de escribir una string de <i>wchar_t</i> cambia añadiéndole una L delante a los caracteres delimitados por comillas.
 <br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/4587dc2f-fda4-4baa-bb62-726c8dde78cc" alt='L"Información"'/></p>
 
+<p>También queremos destacar que hemos tenido que modificar CMakeLists.txt para poder ejecutar el programa. Con esta línea podemos ejecutar aplicaciones con la API de Windows, con unicode y con output por consola respectivamente.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/994cf20b-98ff-4c2b-b305-c952e42e17ed" alt='set(CMAKE_EXE_LINKER_FLAGS "${CMAKE_EXE_LINKER_FLAGS} -mwindows -municode -mconsole"'/>
+</p>
 
+<p>Hemos tenido muchos problemas con el cmake-build-debug en git, por eso lo hemos excluido del repositorio. Para poder ejecutar el proyecto correctamente después de hacer un pull por primera vez hay que crear en CLion el proyecto de nuevo en el mismo directorio y seleccionar la opción de crear desde archivos existentes.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/56c61a92-bfd8-41f5-94e2-dafbadc3fd91" alt='Create from Existing Sources'/>
+</p>
+
+<p>Por último, todos los cambios derivados de programar una interfaz visual se explicarán cuando hablemos del objetivo de la interfaz en detalle, en el resto de objetivos no haremos mucho énfasis en los cambios más que aclarar algunas cosas que no queden claras.</p>
+
+### Objetivos obligatorios alcanzados
+
+<p>Explicaremos los objetivos siguiendo el orden en el que aparecen los objetivos en la guía de prácticas, primero explicaremos nuestra implementación de una o más listas, colas y stacks.
+</p>
+
+<p>En la aplicación hemos usado una lista para guardar todos los usuarios registrados.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/1319428d-f43b-4c09-b59e-6783a12298e5" alt='Estructuras UserList y UserNode'/>
+</p>
 
 <p></p>
 <p></p>
 <p></p>
 
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+
+<br><img src="" alt=''/>
+
+<br><img src="" alt=''/>
+<br><img src="" alt=''/>
+<br><img src="" alt=''/>
+<br><img src="" alt=''/>
+<br><img src="" alt=''/>
+<br><img src="" alt=''/>
