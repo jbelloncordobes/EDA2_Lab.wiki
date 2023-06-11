@@ -59,12 +59,11 @@
 
 <p>La lista de usuarios fue lo primero que hicimos y tardamos alrededor de una hora en hacer correctamente todos los algoritmos necesarios para gestionarla. Nuestra implementación es muy mejorable y esto se puede notar sobre todo al ver las siguientes estructuras de las que hablaremos en las que habiendo cogido ya práctica hicimos una implementación más limpia y estructurada. Un ejemplo conciso de cómo se podría mejorar es creando una función para inicializar la lista en lugar de hacer la declaración “a mano” al iniciar la aplicación.</p>
 
-<p>
-El código relacionado a la lista está en:
-<li>headers/users.h: líneas 48-58</li>
-<li>sources/users.c: líneas 18-54</li>
-</p>
 <br>
+Código relacionado con la lista está en:
+- headers/users.h: líneas 48-58
+- sources/users.c: líneas 18-54
+<br><br>
 
 <p>Seguimos con la pila, el stack que tenemos implementado está completamente ligado a la gestión de los elementos de la interfaz gráfica por lo que tendremos que dejar el “porque” para luego, por ahora explicamos el “como”.</p>
 
@@ -113,12 +112,12 @@ El código relacionado a la lista está en:
 </p>
 
 <p>Toda la lógica de la implementación de la cola nos tomó unos cuarenta y cinco minutos. En esta implementación no creemos que se pueda mejorar nada ya que para el uso que le hemos dado es perfecta además, los pequeños problemas que tuvimos anteriormente con la lista y el stack que los hacía mejorables están corregidos en la implementación de la cola.</p>
-
-<p>Código relacionado:
-<li>headers/users.h: 23-33</li>
-<li>sources/PostQueue.c: 7-47 (todo el archivo)</li>
-</p>
 <br>
+
+Código relacionado:
+- headers/users.h: 23-33
+- sources/PostQueue.c: 7-47 (todo el archivo)
+<br><br>
 
 <p>El siguiente objetivo consiste en utilizar algoritmos de búsqueda. Ya hemos mencionado como en la lista de usuarios buscamos mediante <i>LinearSearch</i> pero podemos poner otro ejemplo en el que utilizamos el mismo algoritmo. 
 </p>
@@ -137,11 +136,11 @@ El código relacionado a la lista está en:
 
 <p>Debido a la facilidad de implementación de una búsqueda lineal solo tardamos unos quince minutos. Podríamos haber mejorado la implementación de la búsqueda haciendo un <i>BinarySearch</i> ya que ordenar el array no afecta al funcionamiento de la aplicación y habríamos ganado rendimiento a la hora de buscar usuarios en las listas de amigos o peticiones de amistad. Otro aspecto que podríamos haber mejorado es la utilidad de la función <i>search_User</i>, podría devolver directamente el usuario y así ahorrar la implementación de una segunda búsqueda lineal en <i>remove_from_array</i>.</p>
 
-<p>Implementación:
-<li>users.h: 18-21</li>
-<li>users_arrays.c: 61-93</li>
-</p>
 <br>
+Código relacionado:
+- headers/users.h: 18-21
+- sources/users_arrays.c: 61-93
+<br><br>
 
 <p>Pasamos a documentar el siguiente objetivo que son los algoritmos de ordenación, hemos utilizado un <i>MergeSort</i> para ordenar el diccionario para contar palabras que hemos implementado. Ordenar un diccionario es una acción muy destructiva y explicaremos el motivo y como lo hemos gestionado más adelante al hablar más en detalle del diccionario. La estructura que tiene nuestro diccionario es un array dinámico de nodos con clave y valor numérico
 <br><img src=https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/42cf7cc8-1c87-4eb9-83b0-0450bed03350"" alt='estructuras DictNode y WDict'/>
