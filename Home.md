@@ -199,26 +199,138 @@ El tiempo total para implementar el diccionario y sus funcionalidades, incluyend
 <br><br>
 Las ubicaciones con el código relacionado al diccionario son:
 <br>
-+ headers/WordDictionary.h: 12-20
-+ headers/WordDictionary.c: 10-131 (todo el archivo)
-+ main.c: 719-755, 897-914
+<li>headers/WordDictionary.h: 12-20</li>
+<li>headers/WordDictionary.c: 10-131 (todo el archivo)</li>
+<li>main.c: 719-755, 897-914</li>
 <br><br>
+
 Por último, queremos aclarar cómo hemos organizado nuestro repositorio de github. Tenemos la rama “main” que consiste en el proyecto principal, con interfaz gráfica y todas las funcionalidades, lo tenemos en la rama main para que sea más fácil distinguirlo y saber cual es nuestra entrega final, luego a parte tenemos dos ramas llamadas “Terminal” y “GUI” que son nuestros puntos de referencia. A la hora de desarrollar la aplicación estas dos ramas han sido nuestros dos “mains” y las hemos actualizado conforme íbamos desarrollando código limpio y revisado que pudiésemos subir a la versión buena. Como sus nombres indican, “Terminal” y “GUI” contienen las versiones más actualizadas y estables de la versión de terminal y la versión de interfaz gráfica respectivamente. “GUI” y “main” son exáctamente iguales.
 <br><br>
 
 ### Objetivos deseables alcanzados
 
-29
+CSV Read/Write (solo en el implementado en la versión de terminal):<br>
+Hemos diseñado un sistema de carga y guardado de datos de los usuarios, así como de sus listas de amigos y solicitudes de amistad recibidas y enviadas. La carga de datos sucede en cuanto se inicia el programa, con lo cual guarda toda la información de los usuarios previamente guardados. Si no hay, simplemente inicia el programa sin usuarios disponibles. Cuando se finaliza el programa, se guardan de nuevo los usuarios restantes. Las estructuras de los archivos CSV son estas:<br>
+<li>Users: id,username,birthday,email,location,hobbies (1 to 5)</li>
+<li>Friends: Type (Friend/Friend request),Sender (ID),Receiver (ID). </li>
+<br>
 ![pasted image 30](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/17923abb-41cc-4a1c-ac8f-45816372b984)
+<br>
 ![pasted image 31](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/1e29a498-ec8f-4dc5-8415-c3524b6d6a9b)
+<br><br>
+User Read:<br>
+El código para leer información de un archivo se basa en un loop while en el que lee una línea por iteración:
+<br>
 ![pasted image 32](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/c401accd-cd1d-48ca-bc58-b46356446c56)
+<br><br>
+El algoritmo se salta la primera línea, teniendo en cuenta que es el header. Cuando llega a una que contenga información, se activa un switch con todas las opciones:
+<br>
 ![pasted image 33](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/3f3e6e33-43fe-4747-beb9-8e929efd5bcc)
+<br>
 ![pasted image 34](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/8d79d923-38b7-4ca3-9f29-d62290ebcd94)
+<br><br>
+Como se puede observar, va guardando la información de cada columna en su respectiva variable, dentro de una variable de usuario previamente creada, entonces procede a leer el siguiente valor y suma 1 a la variable de columna para saber dónde lo guardará.
+Una vez leídos los datos de la línea entera, tiene que llenar las variables que no se van a guardar ni cargar en este archivo y añadir el usuario a la lista de usuarios:
+<br>
 ![pasted image 35](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/52129b3d-cb6a-4b78-ac10-583f164accb3)
+<br><br>
+User Write:<br>
+El guardado de datos es mucho más sencillo. El algoritmo abre o crea el archivo y escribe la primera línea, el header. Entonces va iterando por la lista de usuarios y en cada línea guarda la información del usuario en cuestión (es posible que sea más eficiente abrir el archivo en modo append mientras no se eliminen usuarios).
+<br>
 ![pasted image 36](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/addea3fc-f41e-47ad-b754-0dc9d4519ab5)
+<br><br>
+Friend Read:<br>
+El guardado y la carga de información de las listas de amigos sigue la misma lógica pero contiene algunos cambios por la diferencia en la información guardada. Primero guarda los valores del tipo de amistad (“Friend Request” o “Friend”) y ambos IDs; esta parte del algoritmo es igual pero solo con 3 opciones en el switch. A partir de los IDs busca y encuentra los usuarios (una mejora aquí sería romper el loop una vez encontrados los usuarios).
+<br>
 ![pasted image 37](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/20dafaeb-d63e-4185-8283-af2892633dd3)
+<br><br>
+Entonces, según el tipo de amistad, decide si añadir a una lista de amigos o de solicitudes de amistad. En el guardado de datos se repetirán las amistades en los 2 sentidos distintos (Friend,1,0 y Friend,0,1), por lo cual se necesita hacer una comprobación previa a traspasar la información a la lista de amigos del usuario:
+<br>
 ![pasted image 38](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/2cdb652a-110c-4d31-9497-6f62ef0f1331)
+<br><br>
+Friend Write:
+En el guardado de información de los amigos, va iterando por la lista de usuarios y guardando sus listas. Primero comprueba si el usuario tiene amigos o solicitudes de amistad (las listas no son NULL). En caso afirmativo, procede a iterar dentro de la lista para guardar el ID del usuario y el del amigo. Es necesario recalcar que solo se necesita recorrer la lista de solicitudes de amistad enviadas, dado que por cada solicitud de amistad enviada habrá una recibida. Las amistades sí que se verán duplicadas al guardar la información en el archivo:
+<br>
 ![pasted image 39](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/50e9d04d-ead8-442c-95a5-56d5eacc30cd)
+<br><br>
+La implementación total de este sistema ha tardado 2 semanas, más 1 de revisión final. Está disponible en la rama de Terminal.
+<br><br>
+
+### Objetivos exploratorios adquiridos
+
+El único objetivo libre que hemos implementado ha sido la interfaz gráfica, la cual como hemos hecho utilizando la SDK de Windows como hemos explicado anteriormente.
+<br><br>
+Programar una aplicación en interfaz gráfica es drásticamente diferente a programar una simple aplicación de interfaz de comandos y debemos explicar las diferencias en profundidad.
+<br><br>
+La función principal que se ejecuta al iniciar la aplicación cambia de _main_ a _WinMain_, que en nuestro caso es _wWinMain_ porque utilizamos wide characters en UTF-16. Esta función tiene unos argumentos especiales a diferencia de _main_, los cuales no son muy relevantes y están documentados en el código.
+<br>
+![pasted image 40](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/92639c22-9b23-416c-871a-f712ace591dd)
+<br><br>
+Pese a que C no presenta compatibilidad con programación orientada a objetos, en el _wWinMain_ lo primero que hacemos es crear y registrar la clase de la ventana principal en el sistema operativo para poder crear instancias de esta clase. Utilizamos estructuras y funciones predefinidas por la librería _windows.h_.
+<br>
+![pasted image 41](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/b759d7ac-6369-4cfe-8b8e-47a964ba3055)
+<br><br>
+El registro de clases de ventanas de la librería funciona como un diccionario, cuando utilicemos la clave “Main Window Class” creará una ventana con las propiedades que le hemos asignado a la clase, siendo la más importante el “procedure”, que en caso de la ventana principal es la función _WindProc_ de la que hablaremos más adelante. Posteriormente creamos una ventana de la clase registrada
+<br>
+![pasted image 42](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/4982d5fb-6591-49b1-9a06-0c548f01fa53)
+<br><br>
+El valor de retorno de crear una ventana es su _handle_, que actúa como una ID para utilizar en funciones de la librería cuando queramos modificar la ventana de alguna manera. Guardamos el handle de la ventana principal en una variable global y utilizamos _ShowWindow_ para que la ventana se muestre por pantalla.
+<br>
+![pasted image 43](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/18880f73-0ebf-4b97-b413-af3d315ea728)
+<br><br>
+Por último en _wWinMain_, tenemos que hablar de una diferencia fundamental entre las aplicaciones de consola y aquellas con interfaces gráficas. 
+<br><br>
+Asumiendo que no trabajamos con multithreading, en una aplicación C de consola el thread principal empezará llamando a main y de ahí seguirá el curso de la aplicación hasta que termine el _main_, momento en el cual la ejecución del thread finalizará y terminará también la ejecución de la aplicación. Esto significa que hagamos lo que hagamos, cuando el thread haya ejecutado todo y llegue al final, la aplicación terminará, lo que significa que si en el main de nuestra interfaz creamos una ventana, la mostramos y seguimos hasta el return, al iniciar la aplicación mostrará la ventana por una fracción de segundo y luego terminará la aplicación. 
+<br><br>
+En una aplicación, al igual que es importante recordar cerrar archivos después de utilizarlos, también tenemos que mantener el thread ocupado en un bucle que esté constantemente alerta de interacciones del usuario con la interfaz. En una aplicación de consola el usuario tiene input solo cuando y donde el programa lo pida mientras que con una interfaz no hay un orden definido, el usuario tiene que poder tocar cualquier botón o elemento y el programa ha de reaccionar a tiempo real.
+<br><br>
+En el caso de WinAPI el thread escucha los mensajes que manda el sistema operativo a la ventana y los procesa en el “Procedure”.
+<br>
+![pasted image 44](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/9c1c3579-5089-4862-996a-233c0084604d)
+<br><br>
+A continuación tenemos el Procedure, esta es la función a la que se envían los mensajes del sistema operativo o las acciones del usuario. Cuando se ejecuta la función porque ha recibido un mensaje recibirá siempre como parámetros el handle de la ventana que lo ha recibido, el mensaje que se ha enviado y dos parámetros que dependen del mensaje enviado.
+<br>
+![pasted image 45](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/b85a831b-1bb8-4239-887a-d41f665e53c6)
+<br><br>
+El Procedure consiste únicamente en un switch que actúa dependiendo del mensaje.
+<br>
+![pasted image 46](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/a3f21158-9ec6-4fba-b3f6-f467955807cf)
+<br><br>
+Dentro del switch tenemos instrucciones para cuando la ventana se cree (_WM_CREATE_), se cierre (_WM_CLOSE_), se destruya (_WM_DESTROY_), se redimensiona (_WM_SIZE_), etc. La librería incluye una opción para hacer las acciones predefinidas en cada caso para no tener que especificar todos los mensajes posibles. 
+<br>
+![pasted image 47](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/34eb57dc-1b9d-4fc8-8100-4b5a79f875b0)
+<br><br>
+Es muy importante agregar elementos con los que el usuario pueda interactuar para que la aplicación funcione correctamente y esto lo hemos hecho principalmente con botones y cajas de texto, aunque también tenemos un menú para las acciones que no son específicas del usuario. Todas las partes de la interfaz gráfica se crean como si fueran ventanas, así que utilizamos el comando CreateWindowExW para crear ventanas, botones, textos estáticos, cajas de texto, etc.
+<br>
+![pasted image 48](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/1ecc74f5-c194-4a2f-8d15-1b22976c188d)
+<br><br>
+
+
+<br><br>
+
+![pasted image 49](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/2cccd68a-786a-407d-9297-14dc041de3f1)
+![pasted image 50](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/df46a69e-dc65-4936-bec7-8b2f324cd001)
+![pasted image 51](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/14048629-db3c-43fc-8f41-bb8a6e0ca3e1)
+![pasted image 52](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/e4d18c64-a781-4e6c-864b-13b0588f25a9)
+![pasted image 53](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/1ec03bba-a39a-40fe-8815-82da0746345e)
+![pasted image 54](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/7b3544c0-9d32-464b-b83f-e7a38b2defb7)
+![pasted image 55](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/cabbc904-4b17-443d-9994-4a7ae2600b59)
+![pasted image 56](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/18981d22-5c53-4e22-a190-c938bebc6465)
+![pasted image 57](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/7eb9e0c1-8fd0-4761-aaf0-80b260bacd02)
+![pasted image 58](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/542f59b7-b01a-47b0-8f79-1c74da3047bb)
+![pasted image 59](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/4f839ee1-9367-4c4b-be4a-a3fa770233ea)
+![pasted image 60](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/3783c59d-97a9-43fa-bbe5-91237fa44873)
+![pasted image 61](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/f7fde35d-d231-40d4-b998-e5d2d3f1f14a)
+![pasted image 62](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/b0fc3487-20f1-4d9f-bf09-bd5913e7c025)
+![pasted image 63](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/cba31e38-5d37-411e-a7fb-c7ddd5961c2b)
+![pasted image 64](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/acc652c6-95ff-433f-879d-4cd2e15650f9)
+![pasted image 65](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/046cb037-51f3-482f-b1a8-471a7c010c53)
+![pasted image 66](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/7123a8c3-a8ec-4bc6-8b68-d45696449b81)
+![pasted image 67](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/8268db4e-7ff4-46e1-8186-dd29eba67246)
+
+
+
+
 
 
 
