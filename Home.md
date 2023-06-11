@@ -1,5 +1,4 @@
 # ESTRUCTURAS DE DATOS Y ALGORITMOS II, 2022-2023
-### Tercer trimestre
 
 <p style="text-align:center;">Javier Bellón Cordobés, David Cobler Gallego, Dídac Casacuberta Santamaría <br>
 266933, 268693, 268698 <br>
@@ -91,6 +90,7 @@ El código relacionado a la lista está en:
 <li>headers/handleStack.h: 9-12</li>
 <li>sources/handleStack.c: 8-43 (todo el archivo)</li>
 </p>
+<br>
 
 <p>Por último, nuestra cola consiste en los posts que los usuarios escriben en su timeline. Cada usuario tiene su propia cola de Posts.
 <br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/3a255fe8-1925-407f-bf80-223e1cfe5e4a" alt='estructuras Post y PostQueue'/>
@@ -150,23 +150,80 @@ El código relacionado a la lista está en:
 <br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/f7a59768-3487-4a5d-a573-67b914ca170e" alt='while del MergeSort del diccionario'/>
 </p>
 
-<br><img src="" alt=''/>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
+<p>La implementación del <i>MergeSort</i> nos llevó unas dos horas en total. Al principio tuvimos problemas cómo hacer de forma incorrecta las llamadas recursivas o no hacer bien la comparación del tamaño del count y por la naturaleza de nuestra aplicación y de lo que estamos intentando ordenar se hacía difícil encontrar qué era lo que estaba fallando, pero después de sacarlo creemos que ha merecido la pena. El diccionario normalmente tiene un tamaño muy grande y necesitábamos algo con poca complejidad temporal para no dejar colgada la pantalla al enviar un mensaje por lo que <i>BubbleSort</i> o <i>InsertionSort</i> no servían en absoluto.</p>
+
+<p>El código relacionado se encuentra en:
+<li>sources/WordDictionary.c: 80-132</li>
+</p>
+<br>
+
+<p>Ahora hablamos en detalle del diccionario, la estructura del cual hemos mostrado previamente
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/a260c62f-22b4-42a8-8269-41db3b0bfdd9" alt='estructuras DictNode y WDict'/>
+</p>
+
+Como con las otras estructuras tenemos una función para inicializar el diccionario de nombre _initDict_<br>
+![función initDict](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/0d9ac092-bc0a-4fc5-9073-4847bacb0b08)
+<br><br>
+Las funciones más importantes son sin embargo las que se encargan de buscar y añadir palabras, _searchDict_ y _addToDict_ respectivamente.
+<br><br>
+La fórmula que hemos seguido para encontrar la clave consiste en convertir cada carácter de la palabra en su valor único, sumar todos los valores y por último multiplicar por el número de caracteres. El valor obtenido lo dividimos después entre el tamaño del diccionario y el residuo será el índice del nuevo conjunto clave-valor.
+<br>
+![cálculo posición 1](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/c78e6f70-2689-4928-8f77-7270f5778928)
+<br>
+![cálculo posición 2](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/e9e20f46-9c97-4ddb-a7fc-3ed5ac6953bc)
+<br><br>
+
+En caso de colisión, resolvemos el problema mediante sondeo lineal, buscando la siguiente posición vacía (_addToDict_) o la posición cuya clave encaje con la que buscamos (_searchDict_). 
+<br>
+![colisión función addToDict](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/bd24dbae-cc02-4221-9f95-8a422c810fdf)
+<br>
+![colisión función searchDict](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/cd0bdf8d-0137-4542-806d-f70a72572431)
+<br><br>
+Los algoritmos para asignar posición y para resolver colisiones son la parte más importante de la implementación funcional del diccionario y una vez explicadas estas partes vamos a elaborar en qué uso le damos al diccionario.
+<br><br>
+Cuando el usuario crea un post cogemos el texto y lo partimos en base a saltos de línea, espacios y tabulaciones. Cada palabra se buscará si existe en el diccionario y en caso que sí se le sumará uno al contador, si no existe se crea la entrada para la palabra, que se crea con un contador de uno.
+<br>
+![Explicación diccionario send post](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/c3b437c8-ce01-49b2-a463-fe1006b0ef4a)
+<br><br>
+Cuando el usuario quiera visualizar las palabras globales más utilizadas podrá verlo en la información de su perfil (explicación en apartado sobre  la interfaz gráfica). Al cargar la información se creará un diccionario temporal en el que se cargarán todos los datos del original y este diccionario se ordenará con el _MergeSort_ visto anteriormente.
+<br>
+![Llamada a MergeSort con diccionario temporal](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/00e22c4f-3a02-4502-9648-bb63e465786f)
+<br><br>
+Cuando esté ordenado se utilizará para mostrar las palabras más utilizadas en orden descendente y al terminar se liberará la memoria
+<br>
+![Write del ranking de palabras](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/72359e17-6ed3-4528-ad04-924763568ced)
+<br>
+![Liberar memoria del diccionario temporal](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/43665e04-82e3-4f98-a666-378534416bda)
+<br><br>
+El tiempo total para implementar el diccionario y sus funcionalidades, incluyendo el _MergeSort_ han sido ocho horas. Es posible que se pueda mejorar la forma en la que mostramos las palabras más utilizadas en la aplicación, ya que duplicar un diccionario y ordenarlo parece demasiado simple pero no se nos ha ocurrido otra forma.
+<br><br>
+Las ubicaciones con el código relacionado al diccionario son:
+<br>
++ headers/WordDictionary.h: 12-20
++ headers/WordDictionary.c: 10-131 (todo el archivo)
++ main.c: 719-755, 897-914
+<br><br>
+Por último, queremos aclarar cómo hemos organizado nuestro repositorio de github. Tenemos la rama “main” que consiste en el proyecto principal, con interfaz gráfica y todas las funcionalidades, lo tenemos en la rama main para que sea más fácil distinguirlo y saber cual es nuestra entrega final, luego a parte tenemos dos ramas llamadas “Terminal” y “GUI” que son nuestros puntos de referencia. A la hora de desarrollar la aplicación estas dos ramas han sido nuestros dos “mains” y las hemos actualizado conforme íbamos desarrollando código limpio y revisado que pudiésemos subir a la versión buena. Como sus nombres indican, “Terminal” y “GUI” contienen las versiones más actualizadas y estables de la versión de terminal y la versión de interfaz gráfica respectivamente. “GUI” y “main” son exáctamente iguales.
+<br><br>
+
+### Objetivos deseables alcanzados
+
+29
+![pasted image 30](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/17923abb-41cc-4a1c-ac8f-45816372b984)
+![pasted image 31](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/1e29a498-ec8f-4dc5-8415-c3524b6d6a9b)
+![pasted image 32](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/c401accd-cd1d-48ca-bc58-b46356446c56)
+![pasted image 33](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/3f3e6e33-43fe-4747-beb9-8e929efd5bcc)
+![pasted image 34](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/8d79d923-38b7-4ca3-9f29-d62290ebcd94)
+![pasted image 35](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/52129b3d-cb6a-4b78-ac10-583f164accb3)
+![pasted image 36](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/addea3fc-f41e-47ad-b754-0dc9d4519ab5)
+![pasted image 37](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/20dafaeb-d63e-4185-8283-af2892633dd3)
+![pasted image 38](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/2cdb652a-110c-4d31-9497-6f62ef0f1331)
+![pasted image 39](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/50e9d04d-ead8-442c-95a5-56d5eacc30cd)
 
 
 
-<br><img src="" alt=''/>
 
-<br><img src="" alt=''/>
-<br><img src="" alt=''/>
-<br><img src="" alt=''/>
-<br><img src="" alt=''/>
+<p></p>
+<p></p>
 <br><img src="" alt=''/>
 <br><img src="" alt=''/>
