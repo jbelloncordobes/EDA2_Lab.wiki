@@ -58,11 +58,11 @@
 </p>
 
 <p>La lista de usuarios fue lo primero que hicimos y tardamos alrededor de una hora en hacer correctamente todos los algoritmos necesarios para gestionarla. Nuestra implementación es muy mejorable y esto se puede notar sobre todo al ver las siguientes estructuras de las que hablaremos en las que habiendo cogido ya práctica hicimos una implementación más limpia y estructurada. Un ejemplo conciso de cómo se podría mejorar es creando una función para inicializar la lista en lugar de hacer la declaración “a mano” al iniciar la aplicación.</p>
-
 <br>
+
 Código relacionado con la lista está en:
-- headers/users.h: líneas 48-58
-- sources/users.c: líneas 18-54
+* headers/users.h: líneas 48-58
+* sources/users.c: líneas 18-54
 <br><br>
 
 <p>Seguimos con la pila, el stack que tenemos implementado está completamente ligado a la gestión de los elementos de la interfaz gráfica por lo que tendremos que dejar el “porque” para luego, por ahora explicamos el “como”.</p>
@@ -84,12 +84,12 @@ Código relacionado con la lista está en:
 </p>
 
 <p>Tardamos unos veinte minutos en implementar toda la lógica perteneciente al stack, una mejoría que podríamos haber hecho es hacer una reasignación de espacio más dinámica en la que el stack siempre crece en tamaño y nunca hace un realloc hacia abajo, esta forma de hacerlo reduciría mucho la cantidad de asignaciones de memoria de un stack cuyo tamaño mínimo nunca baja y siempre puede subir por la forma en la que lo estamos utilizando.</p>
-
-<p>El código relacionado con el stack está en:
-<li>headers/handleStack.h: 9-12</li>
-<li>sources/handleStack.c: 8-43 (todo el archivo)</li>
-</p>
 <br>
+
+El código relacionado con el stack está en:
+- headers/handleStack.h: 9-12
+- sources/handleStack.c: 8-43 (todo el archivo)
+<br><br>
 
 <p>Por último, nuestra cola consiste en los posts que los usuarios escriben en su timeline. Cada usuario tiene su propia cola de Posts.
 <br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/3a255fe8-1925-407f-bf80-223e1cfe5e4a" alt='estructuras Post y PostQueue'/>
@@ -114,7 +114,7 @@ Código relacionado con la lista está en:
 <p>Toda la lógica de la implementación de la cola nos tomó unos cuarenta y cinco minutos. En esta implementación no creemos que se pueda mejorar nada ya que para el uso que le hemos dado es perfecta además, los pequeños problemas que tuvimos anteriormente con la lista y el stack que los hacía mejorables están corregidos en la implementación de la cola.</p>
 <br>
 
-Código relacionado:
+El código relacionado con la cola está en:
 - headers/users.h: 23-33
 - sources/PostQueue.c: 7-47 (todo el archivo)
 <br><br>
@@ -137,6 +137,7 @@ Código relacionado:
 <p>Debido a la facilidad de implementación de una búsqueda lineal solo tardamos unos quince minutos. Podríamos haber mejorado la implementación de la búsqueda haciendo un <i>BinarySearch</i> ya que ordenar el array no afecta al funcionamiento de la aplicación y habríamos ganado rendimiento a la hora de buscar usuarios en las listas de amigos o peticiones de amistad. Otro aspecto que podríamos haber mejorado es la utilidad de la función <i>search_User</i>, podría devolver directamente el usuario y así ahorrar la implementación de una segunda búsqueda lineal en <i>remove_from_array</i>.</p>
 
 <br>
+
 Código relacionado:
 - headers/users.h: 18-21
 - sources/users_arrays.c: 61-93
@@ -151,11 +152,11 @@ Código relacionado:
 </p>
 
 <p>La implementación del <i>MergeSort</i> nos llevó unas dos horas en total. Al principio tuvimos problemas cómo hacer de forma incorrecta las llamadas recursivas o no hacer bien la comparación del tamaño del count y por la naturaleza de nuestra aplicación y de lo que estamos intentando ordenar se hacía difícil encontrar qué era lo que estaba fallando, pero después de sacarlo creemos que ha merecido la pena. El diccionario normalmente tiene un tamaño muy grande y necesitábamos algo con poca complejidad temporal para no dejar colgada la pantalla al enviar un mensaje por lo que <i>BubbleSort</i> o <i>InsertionSort</i> no servían en absoluto.</p>
-
-<p>El código relacionado se encuentra en:
-<li>sources/WordDictionary.c: 80-132</li>
-</p>
 <br>
+
+El código relacionado se encuentra en:
+- sources/WordDictionary.c: 80-132
+<br><br>
 
 <p>Ahora hablamos en detalle del diccionario, la estructura del cual hemos mostrado previamente
 <br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/a260c62f-22b4-42a8-8269-41db3b0bfdd9" alt='estructuras DictNode y WDict'/>
@@ -197,11 +198,11 @@ Cuando esté ordenado se utilizará para mostrar las palabras más utilizadas en
 <br><br>
 El tiempo total para implementar el diccionario y sus funcionalidades, incluyendo el _MergeSort_ han sido ocho horas. Es posible que se pueda mejorar la forma en la que mostramos las palabras más utilizadas en la aplicación, ya que duplicar un diccionario y ordenarlo parece demasiado simple pero no se nos ha ocurrido otra forma.
 <br><br>
+
 Las ubicaciones con el código relacionado al diccionario son:
-<br>
-<li>headers/WordDictionary.h: 12-20</li>
-<li>headers/WordDictionary.c: 10-131 (todo el archivo)</li>
-<li>main.c: 719-755, 897-914</li>
+- headers/WordDictionary.h: 12-20
+- headers/WordDictionary.c: 10-131 (todo el archivo)
+- main.c: 719-755, 897-914
 <br><br>
 
 Por último, queremos aclarar cómo hemos organizado nuestro repositorio de github. Tenemos la rama “main” que consiste en el proyecto principal, con interfaz gráfica y todas las funcionalidades, lo tenemos en la rama main para que sea más fácil distinguirlo y saber cual es nuestra entrega final, luego a parte tenemos dos ramas llamadas “Terminal” y “GUI” que son nuestros puntos de referencia. A la hora de desarrollar la aplicación estas dos ramas han sido nuestros dos “mains” y las hemos actualizado conforme íbamos desarrollando código limpio y revisado que pudiésemos subir a la versión buena. Como sus nombres indican, “Terminal” y “GUI” contienen las versiones más actualizadas y estables de la versión de terminal y la versión de interfaz gráfica respectivamente. “GUI” y “main” son exáctamente iguales.
@@ -211,9 +212,10 @@ Por último, queremos aclarar cómo hemos organizado nuestro repositorio de gith
 
 CSV Read/Write (solo en el implementado en la versión de terminal):<br>
 Hemos diseñado un sistema de carga y guardado de datos de los usuarios, así como de sus listas de amigos y solicitudes de amistad recibidas y enviadas. La carga de datos sucede en cuanto se inicia el programa, con lo cual guarda toda la información de los usuarios previamente guardados. Si no hay, simplemente inicia el programa sin usuarios disponibles. Cuando se finaliza el programa, se guardan de nuevo los usuarios restantes. Las estructuras de los archivos CSV son estas:<br>
-<li>Users: id,username,birthday,email,location,hobbies (1 to 5)</li>
-<li>Friends: Type (Friend/Friend request),Sender (ID),Receiver (ID). </li>
-<br>
+- Users: id,username,birthday,email,location,hobbies (1 to 5)
+- Friends: Type (Friend/Friend request),Sender (ID),Receiver (ID).
+
+<br><br>
 ![pasted image 30](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/17923abb-41cc-4a1c-ac8f-45816372b984)
 <br>
 ![pasted image 31](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/1e29a498-ec8f-4dc5-8415-c3524b6d6a9b)
