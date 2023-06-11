@@ -24,10 +24,9 @@
 
 <p>Antes de empezar con la explicación detallada de los objetivos del proyecto queremos aclarar algo que se va a ver mucho conforme expliquemos los puntos y adjuntemos capturas. En la versión de interfaz gráfica que hemos hecho, que es el proyecto principal, no hemos utilizado caracteres o strings de tipo <i>char</i>, sino de tipo <i>wchar_t</i>, la diferencia principal es que mientras los <i>char</i> están codificados en ASCII, los <i>wchar_t</i> están codificados en UTF-16LE (Little Endian) que es la codificación nativa de windows. Este cambio lo hemos hecho para poder representar caracteres que el conjunto ASCII no puede representar como vocales con tildes por poner un ejemplo, ya que vimos que las librerías de WINAPI eran perfectamente compatibles con esta codificación.</p>
 
-<p>Por lo tanto las funciones que normalmente tratan strings tienen un nombre diferente porque es su equivalente para <i>wchar_t</i>, un ejemplo puede ser <i>strcpy</i> que pasa a ser <i>wcscpy</i>. Asimismo la forma de escribir una string de <i>wchar_t</i> cambia añadiéndole una L delante a los caracteres delimitados por comillas.</p>
-![L"Información"](https://lh3.googleusercontent.com/-sSFaJlvob_VsCGhinn8GYZQlLGFYRyzEFp1jtdvnJdId_RkIcbX-9pBn-37XpY3c3lTSY94ivcRgQhGrZTNTBJLrL0zXjjeW5h1NxMJQmYS0XL_ODw-0sw2ZQkzNp3ZVc59Jyj_yXc5)
-<img href="https://cdn.discordapp.com/attachments/1100403141222072330/1117425978474512494/image.png"/>
-![](https://cdn.discordapp.com/attachments/1100403141222072330/1117425978474512494/image.png)
+<p>Por lo tanto las funciones que normalmente tratan strings tienen un nombre diferente porque es su equivalente para <i>wchar_t</i>, un ejemplo puede ser <i>strcpy</i> que pasa a ser <i>wcscpy</i>. Asimismo la forma de escribir una string de <i>wchar_t</i> cambia añadiéndole una L delante a los caracteres delimitados por comillas.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/4587dc2f-fda4-4baa-bb62-726c8dde78cc" alt='L"Información"'/></p>
+
 
 
 <p></p>
