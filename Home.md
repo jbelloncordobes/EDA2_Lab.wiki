@@ -46,18 +46,132 @@
 <br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/1319428d-f43b-4c09-b59e-6783a12298e5" alt='Estructuras UserList y UserNode'/>
 </p>
 
+<p>Cuando se carga la aplicación, esta lista se inicializa vacía.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/d696ced8-a0bc-4a6a-bc57-fc7d5836bc98" alt='Inicializando UserList'/>
+</p>
+
+<p>Cuando se crean los usuarios se añaden a la lista. Con la función <i>addUser</i> creamos un <i>UserNode</i> en el que metemos el usuario y lo añadimos a la lista, cubriendo así la parte de inserción de datos en la lista
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/73d66d37-6ebf-43f3-8f0d-e2908bb52cd5" alt='función addUser'/>
+</p>
+
+<p>Para recoger un usuario de la lista utilizamos la función <i>getUser</i> que a partir de un texto que incluye la id del usuario busca linealmente en la lista y devuelve al usuario, o NULL si no lo encuentra. Recalcamos que el motivo de la estructura del parámetro de entrada usernameid se explicará más detalladamente cuando expliquemos la interfaz de usuario.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/776d306b-be11-4505-ba56-851c8a66ded2" alt='función getUser'/>
+</p>
+
+<p>La lista de usuarios fue lo primero que hicimos y tardamos alrededor de una hora en hacer correctamente todos los algoritmos necesarios para gestionarla. Nuestra implementación es muy mejorable y esto se puede notar sobre todo al ver las siguientes estructuras de las que hablaremos en las que habiendo cogido ya práctica hicimos una implementación más limpia y estructurada. Un ejemplo conciso de cómo se podría mejorar es creando una función para inicializar la lista en lugar de hacer la declaración “a mano” al iniciar la aplicación.</p>
+
+<p>
+El código relacionado a la lista está en:
+<li>headers/users.h: líneas 48-58</li>
+<li>sources/users.c: líneas 18-54</li>
+</p>
+
+<p>Seguimos con la pila, el stack que tenemos implementado está completamente ligado a la gestión de los elementos de la interfaz gráfica por lo que tendremos que dejar el “porque” para luego, por ahora explicamos el “como”.</p>
+
+<p>Nuestro Stack tiene una implementación bastante sencilla. La estructura es sencillamente un array y su tamaño.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/2656d26c-4d90-4330-8b9d-9bf448f4af9b" alt='estructura handleStack'/>
+</p>
+
+<p>Tenemos una función que devuelve un Stack declarado e inicializado
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/f1362bdf-8d92-4775-a6cb-1ecc5aeb812a" alt='función initHandleStack'/>
+</p>
+
+<p>Para agregar elementos al stack, asignamos memoria para acomodar el nuevo elemento en el array y añadimos el nuevo elemento al final.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/99b99ea8-d95a-4d67-a94c-d41faaab66d2" alt='función addHandle'/>
+</p>
+
+<p>Con la función <i>popHandle</i> cogemos el último elemento del stack y lo eliminamos a la vez. No hacemos una reasignación de memoria porque sería redundante y podría hacer que el programa fuera más lento, al agregar un nuevo elemento ya se asignará la memoria al tamaño que le toque y se liberaran o sobreescribiran los elementos que el usuario haya eliminado anteriormente.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/db34dae7-9bd1-48a4-9c06-e562969e64a2" alt='función popHandle'/>
+</p>
+
+<p>Tardamos unos veinte minutos en implementar toda la lógica perteneciente al stack, una mejoría que podríamos haber hecho es hacer una reasignación de espacio más dinámica en la que el stack siempre crece en tamaño y nunca hace un realloc hacia abajo, esta forma de hacerlo reduciría mucho la cantidad de asignaciones de memoria de un stack cuyo tamaño mínimo nunca baja y siempre puede subir por la forma en la que lo estamos utilizando.</p>
+
+<p>El código relacionado con el stack está en:
+<li>headers/handleStack.h: 9-12</li>
+<li>sources/handleStack.c: 8-43 (todo el archivo)</li>
+</p>
+
+<p>Por último, nuestra cola consiste en los posts que los usuarios escriben en su timeline. Cada usuario tiene su propia cola de Posts.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/3a255fe8-1925-407f-bf80-223e1cfe5e4a" alt='estructuras Post y PostQueue'/>
+</p>
+
+<p>Cuando se cree un usuario su <i>PostQueue</i> se inicializará usando la función <i>initQueue</i>
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/20067a2e-5f96-4bf7-b352-5472dd24e1fa" alt='función initQueue'/>
+</p>
+
+<p>Para agregar posts utilizamos la función <i>addToQueue</i>, que los agrega al final de la cola
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/e8144477-f3ed-45e2-8b4b-8171841d46b3" alt='función addToQueue'/>
+</p>
+
+<p>Para sacar elementos de la cola utilizamos la función <i>dequeue</i>. Esta función devuelve el post en la posición actual del puntero de la cola y mueve el puntero una posición adelante. Debido a la forma de implementar los posts en la interfaz que hemos utilizado no borramos elementos de la cola, si no que tenemos un puntero que indica cual es el elemento que debe devolver la cola.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/5ec4a1aa-7fee-424e-b6c3-89697e31b493" alt='función dequeue'/>
+</p>
+
+<p>Necesitamos que nuestras colas de posts sean reutilizables por lo tanto tenemos una función <i>resetQueue</i> que reinicia el valor del puntero.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/34fc0f15-80e9-4ab3-b739-429b503d1b36" alt='función resetQueue'/>
+</p>
+
+<p>Toda la lógica de la implementación de la cola nos tomó unos cuarenta y cinco minutos. En esta implementación no creemos que se pueda mejorar nada ya que para el uso que le hemos dado es perfecta además, los pequeños problemas que tuvimos anteriormente con la lista y el stack que los hacía mejorables están corregidos en la implementación de la cola.</p>
+
+<p>Código relacionado:
+<li>headers/users.h: 23-33</li>
+<li>sources/PostQueue.c: 7-47 (todo el archivo)</li>
+</p>
+
+<p>El siguiente objetivo consiste en utilizar algoritmos de búsqueda. Ya hemos mencionado como en la lista de usuarios buscamos mediante <i>LinearSearch</i> pero podemos poner otro ejemplo en el que utilizamos el mismo algoritmo. 
+</p>
+
+<p>Para manejar los amigos y solicitudes de amistad tenemos una estructura que consiste en un array dinámico de usuarios</p>
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/4cdfd75f-3332-4c02-b7a8-8191852a7644" alt='estructura user_array'/>
+
+<p>Hemos implementado una función llamada <i>search_User</i> para buscar un usuario específico por su id en el array.
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/ebeb43aa-5e28-4f4a-a80c-c2d1e5291dd0" alt='función search_User'/>
+</p>
+
+<p>También hemos creado una función para eliminar usuarios del array en la que también buscamos linealmente
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/91db3001-8dea-4b6a-b581-560674eb4b89" alt='función remove_from_array'/>
+</p>
+
+<p>Debido a la facilidad de implementación de una búsqueda lineal solo tardamos unos quince minutos. Podríamos haber mejorado la implementación de la búsqueda haciendo un <i>BinarySearch</i> ya que ordenar el array no afecta al funcionamiento de la aplicación y habríamos ganado rendimiento a la hora de buscar usuarios en las listas de amigos o peticiones de amistad. Otro aspecto que podríamos haber mejorado es la utilidad de la función <i>search_User</i>, podría devolver directamente el usuario y así ahorrar la implementación de una segunda búsqueda lineal en <i>remove_from_array</i>.</p>
+
+<p>Implementación:
+<li>users.h: 18-21</li>
+<li>users_arrays.c: 61-93</li>
+</p>
+
+
+
+<p></p>
+
+<p></p>
+
+<br><img src="" alt=''/>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
+<p></p>
 <p></p>
 <p></p>
 <p></p>
 
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
-<p></p>
+![pasted image 6]()
+![pasted image 7]()
+![pasted image 8]()
+![pasted image 9]()
+![pasted image 10]()
+![pasted image 11]()
+![pasted image 12]()
+![pasted image 13]()
+![pasted image 14]()
+![pasted image 15]()
+![pasted image 19](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/f7a59768-3487-4a5d-a573-67b914ca170e)
+![pasted image 16]()
+![pasted image 17]()
+![pasted image 18](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/42cf7cc8-1c87-4eb9-83b0-0450bed03350)
+
+
+
 
 <br><img src="" alt=''/>
 
