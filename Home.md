@@ -80,7 +80,7 @@ El código relacionado a la lista está en:
 <br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/99b99ea8-d95a-4d67-a94c-d41faaab66d2" alt='función addHandle'/>
 </p>
 
-<p>Con la función <i>popHandle</i> cogemos el último elemento del stack y lo eliminamos a la vez. No hacemos una reasignación de memoria porque sería redundante y podría hacer que el programa fuera más lento, al agregar un nuevo elemento ya se asignará la memoria al tamaño que le toque y se liberaran o sobreescribiran los elementos que el usuario haya eliminado anteriormente.
+<p>Con la función <i>popHandle</i> cogemos el último elemento del stack y lo eliminamos a la vez. No hacemos una reasignación de memoria porque sería redundante y podría hacer que el programa fuera más lento, al agregar un nuevo elemento ya se asignará la memoria al tamaño que le toque y se liberaran o sobreescribirán los elementos que el usuario haya eliminado anteriormente.
 <br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/db34dae7-9bd1-48a4-9c06-e562969e64a2" alt='función popHandle'/>
 </p>
 
