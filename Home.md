@@ -123,8 +123,9 @@ El código relacionado a la lista está en:
 <p>El siguiente objetivo consiste en utilizar algoritmos de búsqueda. Ya hemos mencionado como en la lista de usuarios buscamos mediante <i>LinearSearch</i> pero podemos poner otro ejemplo en el que utilizamos el mismo algoritmo. 
 </p>
 
-<p>Para manejar los amigos y solicitudes de amistad tenemos una estructura que consiste en un array dinámico de usuarios</p>
+<p>Para manejar los amigos y solicitudes de amistad tenemos una estructura que consiste en un array dinámico de usuarios
 <br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/4cdfd75f-3332-4c02-b7a8-8191852a7644" alt='estructura user_array'/>
+</p>
 
 <p>Hemos implementado una función llamada <i>search_User</i> para buscar un usuario específico por su id en el array.
 <br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/ebeb43aa-5e28-4f4a-a80c-c2d1e5291dd0" alt='función search_User'/>
