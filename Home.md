@@ -141,9 +141,13 @@ El código relacionado a la lista está en:
 
 
 
-<p></p>
+<p>Pasamos a documentar el siguiente objetivo que son los algoritmos de ordenación, hemos utilizado un <i>MergeSort</i> para ordenar el diccionario para contar palabras que hemos implementado. Ordenar un diccionario es una acción muy destructiva y explicaremos el motivo y como lo hemos gestionado más adelante al hablar más en detalle del diccionario. La estructura que tiene nuestro diccionario es un array dinámico de nodos con clave y valor numérico
+<br><img src=https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/42cf7cc8-1c87-4eb9-83b0-0450bed03350"" alt='estructuras DictNode y WDict'/>
+</p>
 
-<p></p>
+<p>En este caso no vamos a adjuntar captura de todo el <i>MergeSort</i>, nos vamos a centrar un poco en las líneas que adaptan el algoritmo a nuestro código. Al hacer la comparación entre los dos diferentes arrays temporales lo que estamos comparando es el valor Count del nodo y el que sea mayor se aplica antes
+<br><img src="https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/f7a59768-3487-4a5d-a573-67b914ca170e" alt='while del MergeSort del diccionario'/>
+</p>
 
 <br><img src="" alt=''/>
 <p></p>
@@ -154,22 +158,6 @@ El código relacionado a la lista está en:
 <p></p>
 <p></p>
 <p></p>
-
-![pasted image 6]()
-![pasted image 7]()
-![pasted image 8]()
-![pasted image 9]()
-![pasted image 10]()
-![pasted image 11]()
-![pasted image 12]()
-![pasted image 13]()
-![pasted image 14]()
-![pasted image 15]()
-![pasted image 19](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/f7a59768-3487-4a5d-a573-67b914ca170e)
-![pasted image 16]()
-![pasted image 17]()
-![pasted image 18](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/42cf7cc8-1c87-4eb9-83b0-0450bed03350)
-
 
 
 
