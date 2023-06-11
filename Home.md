@@ -65,6 +65,7 @@ El código relacionado a la lista está en:
 <li>headers/users.h: líneas 48-58</li>
 <li>sources/users.c: líneas 18-54</li>
 </p>
+<br>
 
 <p>Seguimos con la pila, el stack que tenemos implementado está completamente ligado a la gestión de los elementos de la interfaz gráfica por lo que tendremos que dejar el “porque” para luego, por ahora explicamos el “como”.</p>
 
@@ -117,6 +118,7 @@ El código relacionado a la lista está en:
 <li>headers/users.h: 23-33</li>
 <li>sources/PostQueue.c: 7-47 (todo el archivo)</li>
 </p>
+<br>
 
 <p>El siguiente objetivo consiste en utilizar algoritmos de búsqueda. Ya hemos mencionado como en la lista de usuarios buscamos mediante <i>LinearSearch</i> pero podemos poner otro ejemplo en el que utilizamos el mismo algoritmo. 
 </p>
@@ -138,8 +140,7 @@ El código relacionado a la lista está en:
 <li>users.h: 18-21</li>
 <li>users_arrays.c: 61-93</li>
 </p>
-
-
+<br>
 
 <p>Pasamos a documentar el siguiente objetivo que son los algoritmos de ordenación, hemos utilizado un <i>MergeSort</i> para ordenar el diccionario para contar palabras que hemos implementado. Ordenar un diccionario es una acción muy destructiva y explicaremos el motivo y como lo hemos gestionado más adelante al hablar más en detalle del diccionario. La estructura que tiene nuestro diccionario es un array dinámico de nodos con clave y valor numérico
 <br><img src=https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/42cf7cc8-1c87-4eb9-83b0-0450bed03350"" alt='estructuras DictNode y WDict'/>
