@@ -26,6 +26,8 @@
 
 <p>Por lo tanto las funciones que normalmente tratan strings tienen un nombre diferente porque es su equivalente para <i>wchar_t</i>, un ejemplo puede ser <i>strcpy</i> que pasa a ser <i>wcscpy</i>. Asimismo la forma de escribir una string de <i>wchar_t</i> cambia añadiéndole una L delante a los caracteres delimitados por comillas.</p>
 ![L"Información"](https://lh3.googleusercontent.com/-sSFaJlvob_VsCGhinn8GYZQlLGFYRyzEFp1jtdvnJdId_RkIcbX-9pBn-37XpY3c3lTSY94ivcRgQhGrZTNTBJLrL0zXjjeW5h1NxMJQmYS0XL_ODw-0sw2ZQkzNp3ZVc59Jyj_yXc5)
+<img href="https://lh3.googleusercontent.com/-sSFaJlvob_VsCGhinn8GYZQlLGFYRyzEFp1jtdvnJdId_RkIcbX-9pBn-37XpY3c3lTSY94ivcRgQhGrZTNTBJLrL0zXjjeW5h1NxMJQmYS0XL_ODw-0sw2ZQkzNp3ZVc59Jyj_yXc5"/>
+
 
 <p></p>
 <p></p>
