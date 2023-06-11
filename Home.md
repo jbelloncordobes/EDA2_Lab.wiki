@@ -300,42 +300,123 @@ Dentro del switch tenemos instrucciones para cuando la ventana se cree (_WM_CREA
 <br>
 ![pasted image 47](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/34eb57dc-1b9d-4fc8-8100-4b5a79f875b0)
 <br><br>
-Es muy importante agregar elementos con los que el usuario pueda interactuar para que la aplicación funcione correctamente y esto lo hemos hecho principalmente con botones y cajas de texto, aunque también tenemos un menú para las acciones que no son específicas del usuario. Todas las partes de la interfaz gráfica se crean como si fueran ventanas, así que utilizamos el comando CreateWindowExW para crear ventanas, botones, textos estáticos, cajas de texto, etc.
+Es muy importante agregar elementos con los que el usuario pueda interactuar para que la aplicación funcione correctamente y esto lo hemos hecho principalmente con botones y cajas de texto, aunque también tenemos un menú para las acciones que no son específicas del usuario. Todas las partes de la interfaz gráfica se crean como si fueran ventanas, así que utilizamos el comando _CreateWindowExW_ para crear ventanas, botones, textos estáticos, cajas de texto, etc.
 <br>
 ![pasted image 48](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/1ecc74f5-c194-4a2f-8d15-1b22976c188d)
 <br><br>
-
-
+Todos los botones y menús (en rojo) han sido creados con un parámetro que indica que número envían junto al mensaje cuando son pulsados.
+<br>
+![pasted image 49](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/2cccd68a-786a-407d-9297-14dc041de3f1)
+<br>
+![pasted image 50](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/df46a69e-dc65-4936-bec7-8b2f324cd001)
+<br><br>
+Al hacer clic en un botón se envía un mensaje de tipo _WM_COMMAND_ y en el la parte baja del parámetro _WPARAM_, la cual podemos sacar con una macro de la librería, contiene el número previamente mencionado
+<br>
+![pasted image 51](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/14048629-db3c-43fc-8f41-bb8a6e0ca3e1)
+<br>
+![pasted image 52](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/e4d18c64-a781-4e6c-864b-13b0588f25a9)
+<br><br>
+En resumen, así es cómo gestionamos que la aplicación lea el input del usuario. Ahora queremos explicar cómo hemos gestionado lo que se conoce como _responsiveness_, que consiste en adaptar una aplicación para que los elementos de la interfaz se adapten al tamaño de la ventana.
+<br><br>
+A diferencia de HTML y CSS, el tamaño de las ventanas en WinAPI solo puede ser definido con números enteros indicando el número de píxeles. Si dejamos un valor fijo al hacer más grande o pequeña la ventana el tamaño se quedará igual y esto haría que tener la aplicación a pantalla completa sea una experiencia completamente diferente de un monitor a otro, incluso llegando a “romper” la aplicación si, por ejemplo, la textbox del chat no llega a poder verse porque la ventana es muy pequeña.
+<br><br>
+Para solventar esto hemos definido una función _LoadWindow_ que se llama cuando la pantalla se redimensiona (mensaje _WM_SIZE_) y guardamos las dimensiones actuales de la ventana de forma global para poder acceder desde cualquier parte del código.
+<br>
+![pasted image 53](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/1ec03bba-a39a-40fe-8815-82da0746345e)
+<br><br>
+Dentro de _LoadWindow_ dividimos el tamaño horizontal de la ventana en doce en lo que llamamos “width_unit”. Nos decidimos por doce debido a que es divisible por dos, tres, cuatro y seis, es bastante cómodo para posicionar los diferentes elementos. También es el número en el que se dividen las tablas en Bootstrap, una librería de HTML, CSS y JS para diseño web.
+<br>
+![pasted image 54](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/7b3544c0-9d32-464b-b83f-e7a38b2defb7)
+<br>
+![pasted image 55](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/cabbc904-4b17-443d-9994-4a7ae2600b59)
+<br>
+![pasted image 56](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/18981d22-5c53-4e22-a190-c938bebc6465)
+<br><br>
+La proporción horizontal de la ventana va a ser por lo tanto siempre la misma sin importar el tamaño. No hemos creado una “length_unit” porque no hay muchas longitudes dinámicas y la mayoría son el 100% de la largaria de la pantalla, aunque en la parte central si dividimos la longitud entre ocho y asignamos una unidad a la parte inferior de caja de texto + botón y siete unidades en la parte superior, que contiene la Timeline del usuario. 
+<br><br>
+Es en esta función donde hacemos uso del Stack de handles para borrar todo lo que hay por pantalla y volverlo a crear nuevamente. Primero vaciamos el stack destruyendo todas las ventanas y luego vamos agregando los handles de las ventanas conforme las vamos creando.
+<br>
+![pasted image 57](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/7eb9e0c1-8fd0-4761-aaf0-80b260bacd02)
+<br>
+![pasted image 58](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/542f59b7-b01a-47b0-8f79-1c74da3047bb)
+<br><br>
+También hemos definido un tamaño mínimo para que el usuario no pueda romper la ventana haciéndola minúscula
+<br>
+![pasted image 59](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/4f839ee1-9367-4c4b-be4a-a3fa770233ea)
+<br><br>
+Debido a todos los cálculos que requiere hacer una ventana responsive hemos hecho únicamente esto en la ventana principal y las ventanas secundarias tienen las posiciones de sus subelementos fijas, y hablando de ventanas secundarias, es un buen momento para hablar de la creación de usuario en interfaz gráfica para poner un ejemplo detallado de cómo gestionamos la interacción entre el usuario y la aplicación.
+<br><br>
+Tenemos una segunda clase de ventana registrada con un segundo procedure para todas las ventanas secundarias que creamos por encima de la principal. Cuando el usuario hace clic en el submenú para crear un usuario se crea un formulario.
+<br>
+![pasted image 60](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/3783c59d-97a9-43fa-bbe5-91237fa44873)
+<br>
+![pasted image 61](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/f7fde35d-d231-40d4-b998-e5d2d3f1f14a)
+<br><br>
+Al rellenar los campos correctamente y pulsar el botón, un “popup” aparece notificando que el usuario se ha creado, o que ha habido un problema en uno de los campos y no se ha podido crear. Si el usuario se crea correctamente se cierra la ventana y se añade a la lista global de usuarios.
+<br>
+![pasted image 62](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/b0fc3487-20f1-4d9f-bf09-bd5913e7c025)
+<br><br>
+Habiendo creado ya usuarios, tenemos la opción de elegir un usuario como el que actuar mediante Administración -> Operar como usuario, esto crea una ventana secundaria donde se puede elegir un usuario de los ya creados para seleccionarlo como usuario activo.
+<br>
+![pasted image 63](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/cba31e38-5d37-411e-a7fb-c7ddd5961c2b)
+<br><br>
+Las solicitudes de amistad funcionan de la misma manera, para enviar, aceptar o cancelar solicitudes de amistad se crea una ventana con un botón para cada usuario. Este botón tiene como texto el nombre del usuario seguido de su id y al pulsarlos podemos coger su texto y buscar al usuario a partir de la id. Recordamos que en caso de pulsar un botón LPARAM contiene el handle del botón.
+<br>
+![pasted image 64](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/acc652c6-95ff-433f-879d-4cd2e15650f9)
+<br><br>
+Para terminar con la interfaz, queremos hablar de cómo presentamos las palabras más utilizadas en la plataforma. En todos los posts se cuenta cada palabra separada por un espacio, salto de línea o tabulación. Al pulsar el botón de “Ver detalles” podemos ver los detalles del usuario junto al ranking de palabras más utilizadas
+<br>
+![pasted image 65](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/046cb037-51f3-482f-b1a8-471a7c010c53)
+<br>
+![pasted image 66](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/7123a8c3-a8ec-4bc6-8b68-d45696449b81)
+<br><br>
+Este ranking se obtiene clonando el diccionario, ordenándolo y escribiendo en la caja de texto.
+<br>
+![pasted image 67](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/8268db4e-7ff4-46e1-8186-dd29eba67246)
+<br><br>
+La interfaz gráfica es lo que más nos ha costado en todo el proyecto y su tiempo estimado sería más del 60% del tiempo total dedicado. El código se encuentra en _main.c_, todo el archivo.
 <br><br>
 
-![pasted image 49](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/2cccd68a-786a-407d-9297-14dc041de3f1)
-![pasted image 50](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/df46a69e-dc65-4936-bec7-8b2f324cd001)
-![pasted image 51](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/14048629-db3c-43fc-8f41-bb8a6e0ca3e1)
-![pasted image 52](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/e4d18c64-a781-4e6c-864b-13b0588f25a9)
-![pasted image 53](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/1ec03bba-a39a-40fe-8815-82da0746345e)
-![pasted image 54](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/7b3544c0-9d32-464b-b83f-e7a38b2defb7)
-![pasted image 55](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/cabbc904-4b17-443d-9994-4a7ae2600b59)
-![pasted image 56](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/18981d22-5c53-4e22-a190-c938bebc6465)
-![pasted image 57](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/7eb9e0c1-8fd0-4761-aaf0-80b260bacd02)
-![pasted image 58](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/542f59b7-b01a-47b0-8f79-1c74da3047bb)
-![pasted image 59](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/4f839ee1-9367-4c4b-be4a-a3fa770233ea)
-![pasted image 60](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/3783c59d-97a9-43fa-bbe5-91237fa44873)
-![pasted image 61](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/f7fde35d-d231-40d4-b998-e5d2d3f1f14a)
-![pasted image 62](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/b0fc3487-20f1-4d9f-bf09-bd5913e7c025)
-![pasted image 63](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/cba31e38-5d37-411e-a7fb-c7ddd5961c2b)
-![pasted image 64](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/acc652c6-95ff-433f-879d-4cd2e15650f9)
-![pasted image 65](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/046cb037-51f3-482f-b1a8-471a7c010c53)
-![pasted image 66](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/7123a8c3-a8ec-4bc6-8b68-d45696449b81)
-![pasted image 67](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/8268db4e-7ff4-46e1-8186-dd29eba67246)
+## SOLUCIÓN
 
+### Arquitectura del sistema
 
+Adjuntamos un diagrama de la relación entre las diferentes estructuras.
+<br>
+![Diagrama_estructura_light](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/703e33b7-4c3a-4e6e-912e-a327676a93da)
+<br><br>
+En main tenemos todo lo relacionado con la interfaz. Las funciones están contenidas en sus bloques así que lo único importante es la relación de sus estructuras.
 
+### Gestión de errores
 
+Como hemos hecho una interfaz gráfica, hemos tenido muchos más problemas de los que tenemos normalmente. Hemos podido ahorrarnos muchos problemas siguiendo una estructura y un orden desde el principio, los errores de implementación simplemente los hemos resuelto utilizando una mezcla de prints estratégicos en partes clave del código y siguiendo la aplicación con el modo debug.
 
+### Diseño del modelo de datos
 
+Como hemos mencionado previamente, tener una interfaz gráfica significa que en lugar de ser el programa el que dicta que puede hacer el usuario en todo momento, el usuario es el que ha de ser capaz de interactuar con la aplicación, es por eso que hemos preparado un diagrama de flujo en el que no hay un punto central como lo sería el menú de una aplicación por consola, sino que el usuario es libre de escoger la opción que quiera entre todos los botones y menús disponibles.
+<br>
+![Diagrama_flujo_completo_2](https://github.com/jbelloncordobes/EDA2_Lab/assets/65515467/6f0c8a23-f568-46c9-801e-df8ee8b1aaad)
+<br><br>
+### Descripción y procesamiento del conjunto de datos 
 
+Para gestionar la aplicación, los datos se guardan en variables globales. Por ejemplo tenemos un diccionario global para todos los usuarios y una lista global con todos los usuarios, además del handle de la ventana principal y un stack con todos los handles para actualizar fácilmente la interfaz. Nuestras estructuras consisten principalmente en números enteros y wide chars, y son:
+- Usuarios
+    - Arrays de usuarios
+    - Colas de Posts
+        - Posts
+- Diccionarios
+- Stacks de handles
 
-<p></p>
-<p></p>
-<br><img src="" alt=''/>
-<br><img src="" alt=''/>
+## REFERENCIAS
+
+[Documentación de microsoft para WinAPI](https://learn.microsoft.com/en-us/windows/win32/apiindex/windows-api-list), en concreto la sección de [crear tu primera app](https://learn.microsoft.com/en-us/windows/win32/learnwin32/learn-to-program-for-windows).
+<br><br>
+Tutorial de YouTube [Windows GUI Programming with C/C++ ( Win32 API ) por The Pentamollis Project](https://www.youtube.com/playlist?list=PLWzp0Bbyy_3i750dsUj7yq4JrPOIUR_NK)
+<br><br>
+Posts variados de [StackOverflow](https://stackoverflow.com/) para problemas concretos de WinAPI o wide chars.
+<br><br>
+[ChatGPT](https://chat.openai.com/) para obtener más documentación y resolver problemas puntuales de WinAPI
+<br><br>
+Algoritmo MergeSort sacado de [GeeksforGeeks](https://www.geeksforgeeks.org/merge-sort/)
+<br><br>
+Vídeo de YouTube [Read CSV File Data Into An Array Of Structs por Portfolio Courses](https://www.youtube.com/watch?v=rbVt5v8NNe8) y [GeeksforGeeks](https://www.geeksforgeeks.org/relational-database-from-csv-files-in-c/) para lectura y escritura de CSVs en C<br>
